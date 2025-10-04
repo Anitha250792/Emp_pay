@@ -53,15 +53,16 @@ WSGI_APPLICATION = 'payroll_system.wsgi.application'
 
 # DATABASE (MySQL for production)
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'payroll_db',        # Your DB name
-        'USER': 'root',              # Your MySQL username
-        'PASSWORD': 'root', # MySQL password for root
-        'HOST': 'localhost',         # Usually localhost
-        'PORT': '3306',              # Default MySQL port
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "payroll_db",      # your database name
+        "USER": "root",            # MySQL username
+        "PASSWORD": "root",        # MySQL password
+        "HOST": "localhost",       # DB host
+        "PORT": "3306",            # DB port
     }
 }
+
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -85,3 +86,4 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
