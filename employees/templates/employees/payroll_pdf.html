@@ -1,0 +1,32 @@
+<!-- employees/templates/employees/dashboard_pdf.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Payroll {{ month }}/{{ year }}</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h2>Payroll for {{ month }}/{{ year }}</h2>
+    <table>
+        <tr>
+            <th>Employee</th>
+            <th>Total Days</th>
+            <th>Present Days</th>
+            <th>Salary</th>
+        </tr>
+        {% for p in payroll_data %}
+        <tr>
+            <td>{{ p.employee.first_name }} {{ p.employee.last_name }}</td>
+            <td>{{ p.total_days }}</td>
+            <td>{{ p.present_days }}</td>
+            <td>{{ p.salary }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

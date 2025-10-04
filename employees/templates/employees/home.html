@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Payroll System</title>
+</head>
+<body>
+    <h1>Welcome to Employee Payroll System</h1>
+    <p>
+        <a href="{% url 'generate_payroll' month year %}">
+            View Payroll for {{ month }}/{{ year }}
+        </a>
+    </p>
+    <p>
+        <a href="{% url 'export_payroll_pdf' month year %}">Download Payroll PDF for {{ month }}/{{ year }}</a>
+    </p>
+    <p>
+        <a href="{% url 'export_payroll_excel' month year %}">Download Payroll Excel for {{ month }}/{{ year }}</a>
+    </p>
+</body>
+</html>

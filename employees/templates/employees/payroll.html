@@ -1,0 +1,19 @@
+<h1>Payroll for {{ month }}/{{ year }}</h1>
+<table border="1">
+<tr>
+    <th>Employee</th>
+    <th>Total Days</th>
+    <th>Present Days</th>
+    <th>Salary</th>
+</tr>
+{% for p in payroll_data %}
+<tr>
+    <td>{{ p.employee.first_name }} {{ p.employee.last_name }}</td>
+    <td>{{ p.total_days }}</td>
+    <td>{{ p.present_days }}</td>
+    <td>{{ p.salary }}</td>
+</tr>
+{% endfor %}
+</table>
+<a href="{% url 'export_payroll_pdf' month year %}">Download PDF</a> |
+<a href="{% url 'export_payroll_excel' month year %}">Download Excel</a>

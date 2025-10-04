@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Payroll {{ month }}/{{ year }}</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #000; padding: 5px; font-size: 12px; }
+        th { background: #ddd; }
+    </style>
+</head>
+<body>
+    <h2>Payroll Report - {{ month }}/{{ year }}</h2>
+    <table>
+        <tr>
+            <th>Employee</th>
+            <th>Total Days</th>
+            <th>Present Days</th>
+            <th>Salary</th>
+        </tr>
+        {% for p in payroll_data %}
+        <tr>
+            <td>{{ p.employee }}</td>
+            <td>{{ p.total_days }}</td>
+            <td>{{ p.present_days }}</td>
+            <td>{{ p.salary }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
